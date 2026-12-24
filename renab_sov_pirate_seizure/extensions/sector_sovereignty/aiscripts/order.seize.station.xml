@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- PIR's relations are locked in SWI 0.91; never explicitly write its owner penalty. -->
+  <replace sel="/aiscript[@name='order.seize.station']/attention/actions/do_if/do_if[@value='@$originalowner.exists']/@value">@$originalowner.exists and $originalowner != faction.valarian</replace>
+  <add sel="/aiscript[@name='order.seize.station']/attention/actions/do_if/do_if[@value='@$originalowner.exists and $originalowner != faction.valarian']" pos="after">
+    <do_elseif value="@$originalowner.exists and $originalowner == faction.valarian">
+      <set_value name="$reportText" exact="$reportText + $originalowner.knownname + ' relations: unchanged (locked)\n'"/>
+      <!-- Change chance to 0 to disable this extension's completion diagnostic. -->
+      <debug_text text="'Renab Pirate Seizure: skipped locked PIR owner penalty; recipient reward unchanged'" chance="100"/>
+    </do_elseif>
+  </add>
+</diff>
+

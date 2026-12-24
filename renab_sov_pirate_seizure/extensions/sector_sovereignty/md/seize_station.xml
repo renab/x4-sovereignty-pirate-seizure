@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- Recompute on each manual context-menu request; no saved settings or migration. -->
+  <add sel="/mdscript[@name='SectorSovereignty_SeizeStation']/cues/cue[@name='OnInteractMenuReady']/actions/do_if/do_if/set_value[@name='$ownerRelation'][@exact='$station.owner.relationto.{faction.player}']" pos="after">
+    <!-- Optional Black Sun: change the list to [faction.valarian, faction.blacksun]. -->
+    <set_value name="$renabPirateTargets" exact="[faction.valarian]"/>
+    <do_if value="$ownerRelation ge Settings.$hostileThreshold and $renabPirateTargets.indexof.{$station.owner} gt 0">
+      <!-- Change chance to 0 to disable this extension's menu diagnostic. -->
+      <debug_text text="'Renab Pirate Seizure: hostility exception for %s (relation %s); other eligibility checks still apply'.[$station.owner.id, $ownerRelation]" chance="100"/>
+    </do_if>
+  </add>
+  <!-- Only the target-owner test. Recipient comparison remains untouched. -->
+  <replace sel="/mdscript[@name='SectorSovereignty_SeizeStation']/cues/cue[@name='OnInteractMenuReady']/actions/do_if/do_if/do_if[@value='$ownerRelation ge Settings.$hostileThreshold']/@value">$ownerRelation ge Settings.$hostileThreshold and $renabPirateTargets.indexof.{$station.owner} == 0</replace>
+</diff>
+

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content id="renab_sov_pirate_seizure" name="Renab's Sector Sovereignty - Pirate Seizure Compatibility" author="Renab" version="010" date="2026-12-18" save="false" description="Allows explicitly permitted SWI pirate stations to be seized through Sector Sovereignty; preserves PIR's locked faction reputation.">
+  <dependency version="800"/>
+  <dependency id="ws_3693730355" version="111" optional="false" name="Sector Sovereignty"/>
+  <dependency id="SW Interworlds" version="091" optional="false" name="SW Interworlds"/>
+</content>

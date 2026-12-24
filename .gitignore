@@ -1,0 +1,7 @@
+*.gz
+*.zip
+*.log
+__pycache__/
+*.pyc
+.env*
+*.bak
